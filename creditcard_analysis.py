@@ -711,3 +711,96 @@ print(classification_report(y_test, rf_test_pred))
 ap_score = average_precision_score(y_test, rf_test_proba)
 
 print("PR-AUC:", ap_score)
+
+# 정상 거래와 이상거래 분포 시각화
+
+class_counts = df['Class'].value_counts().sort_index()
+
+plt.figure(figsize=(8, 5))
+plt.bar(
+    ['Normal (0)', 'Fraud (1)'],
+    class_counts.values
+)
+
+plt.title('Distribution of Normal and Fraud Transactions')
+plt.xlabel('Transaction Class')
+plt.ylabel('Number of Transactions')
+
+for i, count in enumerate(class_counts.values):
+    plt.text(i, count, f'{count:,}', ha='center', va='bottom')
+
+plt.tight_layout()
+plt.savefig('images/fraud_distribution.png', dpi=300)
+plt.show()
+
+# 거래 금액별 이상거래 비율 시각화
+
+amount_fraud_rate = df.groupby('Amount_Group')['Class'].mean() * 100
+
+plt.figure(figsize=(9, 5))
+
+plt.bar(
+    amount_fraud_rate.index.astype(str),
+    amount_fraud_rate.values
+)
+
+plt.title('Fraud Rate by Transaction Amount')
+plt.xlabel('Transaction Amount Group')
+plt.ylabel('Fraud Rate (%)')
+
+for i, rate in enumerate(amount_fraud_rate.values):
+    plt.text(i, rate, f'{rate:.3f}%', ha='center', va='bottom')
+
+plt.tight_layout()
+plt.savefig('images/amount_analysis.png', dpi=300)
+plt.show()
+
+# 혼동행렬 시각화
+
+from sklearn.metrics import confusion_matrix
+import seaborn as sns
+
+cm = confusion_matrix(y_test, rf_test_pred)
+
+plt.figure(figsize=(7, 5))
+
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt=',d',
+    cmap='Blues',
+    xticklabels=['Normal', 'Fraud'],
+    yticklabels=['Normal', 'Fraud']
+)
+
+plt.title('Confusion Matrix')
+plt.xlabel('Predicted Label')
+plt.ylabel('Actual Label')
+
+plt.tight_layout()
+plt.savefig('images/confusion_matrix.png', dpi=300)
+plt.show()
+
+# Random Forest 변수 중요도 시각화
+
+feature_importance = pd.Series(
+    rf_model.feature_importances_,
+    index=X_train.columns
+).sort_values(ascending=False)
+
+top_features = feature_importance.head(10).sort_values()
+
+plt.figure(figsize=(9, 6))
+
+plt.barh(
+    top_features.index,
+    top_features.values
+)
+
+plt.title('Top 10 Feature Importance')
+plt.xlabel('Importance')
+plt.ylabel('Features')
+
+plt.tight_layout()
+plt.savefig('images/feature_importance.png', dpi=300)
+plt.show()

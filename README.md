@@ -144,3 +144,17 @@ pip install -r requirements.txt
 5. Python 분석 코드를 실행합니다.
 
 **Note:** 원본 데이터 파일은 저장소에 포함하지 않았습니다.
+
+## 10. 주요 시각화
+
+### 1. 정상 거래와 이상거래 분포
+![Fraud Distribution](images/fraud_distribution.png)
+
+### 2. 거래 금액별 이상거래 비율
+![Fraud Rate by Amount](images/amount_analysis.png)
+
+### 3. 혼동행렬
+![Confusion Matrix](images/confusion_matrix.png)
+
+### 4. 변수 중요도
+![Feature Importance](images/feature_importance.png)
